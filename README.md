@@ -1,7 +1,16 @@
 # Tick List
 Create and share your shopping and other lists with your family and friends. A minimalistic native Android app built with Kotlin and Jetpack Compose. Syncs with your Supabase database.
 
-<img width="1076" height="1135" alt="image1-2" src="https://github.com/user-attachments/assets/8d3edcf7-d4c0-4a85-baae-a19f125f6a9e" />
+<p>
+  <img src="docs/screenshots/gruvbox-dark.png" alt="Shopping list in the Gruvbox dark theme" width="300" />
+  <img src="docs/screenshots/everforest-dark.png" alt="Shopping list in the Everforest dark theme" width="300" />
+</p>
+
+## Features
+- Lists with items and amounts; checked items move into a completed section.
+- Share a list with a `TL` + six-digit code; shared lists sync in realtime via Supabase.
+- Works offline: lists are cached on the device and shown immediately.
+- Omarchy-inspired look with JetBrains Mono and six themes (Tokyo Night, Catppuccin, Gruvbox, Nord, Everforest, Kanagawa), each in dark and light.
 
 ## Repository layout
 - `android-native/`: the Android app. Build instructions are in [android-native/README.md](android-native/README.md).
