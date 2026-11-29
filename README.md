@@ -1,80 +1,29 @@
 # Tick List
-Create and share your shopping and other lists with your family and friends. A minimalistic, mobile app build with Svelte, Tauri and shadcn-svelte. Syncs with your Supabase database.
+Create and share your shopping and other lists with your family and friends. A minimalistic native Android app built with Kotlin and Jetpack Compose. Syncs with your Supabase database.
 
 <img width="1076" height="1135" alt="image1-2" src="https://github.com/user-attachments/assets/8d3edcf7-d4c0-4a85-baae-a19f125f6a9e" />
 
-## Development
+## Repository layout
+- `android-native/`: the Android app. Build instructions are in [android-native/README.md](android-native/README.md).
+- `supabase/schema.sql`: the database schema, row level security policies, and triggers.
 
-### Prerequisites
-- Node.js
-- Rust (for Tauri desktop and mobile apps)
-- **Android Development**: Android Studio with SDK and NDK
-- **iOS Development**: Xcode (macOS only)
-
-### Setup
-```bash
-npm install
-```
-
-### Supabase Sync Setup
+## Supabase Sync Setup
 1. Create a Supabase project and grab the URL + anon key.
-2. Copy `.env.example` to `.env` and set:
-   - `PUBLIC_SUPABASE_URL`
-   - `PUBLIC_SUPABASE_ANON_KEY`
-3. Run the SQL in `src/lib/supabase/schema.sql` inside the Supabase SQL editor.
-4. Enable Realtime for `list_items` tables.
+2. Run `supabase/schema.sql` inside the Supabase SQL editor.
+3. Enable Realtime for the `list_items` table.
+4. Pass the URL and key to the Android build (`SUPABASE_URL`, `SUPABASE_ANON_KEY`). See [android-native/README.md](android-native/README.md#supabase-configuration).
 
-### Supabase Schema Notes
+## Supabase Schema Notes
 - `lists` stores the list metadata; `list_items` stores the items; `list_shares` maps share codes to list ids.
 - `deleted_at` is used for soft deletes so clients can reconcile changes reliably.
 - `updated_at` is used for last-write-wins conflict resolution (latest timestamp wins).
 - The `touch_updated_at` trigger updates `updated_at` on every update for consistent server timestamps.
 - Indexes on `list_id`, `updated_at`, and `share_code` keep list sync and share lookups fast.
 - Row Level Security (RLS) is enabled on all Supabase tables and policies restrict list/item access to actively shared lists.
-- If your project already has the tables, re-run `src/lib/supabase/schema.sql` (or apply an equivalent migration) to add RLS policies.
+- If your project already has the tables, re-run `supabase/schema.sql` (or apply an equivalent migration) to add RLS policies.
 
-### Development Commands
-
-#### Web Development
+## Build
 ```bash
-# Start development server
-npm run dev
-
-# Preview production build
-npm run preview
-```
-
-#### Desktop App (Tauri)
-```bash
-# Start Tauri development
-npm run tauri dev
-
-# Build Tauri app for current platform
-npm run tauri build
-
-# Build for specific targets (examples)
-npm run tauri build -- --target x86_64-pc-windows-msvc  # Windows
-npm run tauri build -- --target x86_64-apple-darwin     # macOS
-npm run tauri build -- --target x86_64-unknown-linux-gnu # Linux
-```
-
-#### Mobile App (Tauri)
-```bash
-# Initialize Android development (run once)
-npm run tauri android init
-
-# Initialize iOS development (run once, macOS only)
-npm run tauri ios init
-
-# Start Android development on connected device
-npm run tauri android dev
-
-# Start iOS development on connected device (macOS only)
-npm run tauri ios dev
-
-# Build Android APK
-npm run tauri android build
-
-# Build iOS app (macOS only)
-npm run tauri ios build
+cd android-native
+./gradlew assembleDebug
 ```

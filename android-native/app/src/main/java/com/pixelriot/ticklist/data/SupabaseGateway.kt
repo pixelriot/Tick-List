@@ -22,7 +22,7 @@ import kotlinx.serialization.json.put
 import java.util.UUID
 
 /**
- * Mirrors `src/lib/lists/supabase.ts`: same tables, soft deletes, and the
+ * Supabase access for `supabase/schema.sql`: soft deletes, and the
  * share-before-items order required by the row level security policies.
  */
 class SupabaseGateway(val client: SupabaseClient?) {
