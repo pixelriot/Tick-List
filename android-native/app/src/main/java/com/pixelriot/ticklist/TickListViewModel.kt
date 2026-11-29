@@ -94,12 +94,6 @@ class TickListViewModel(app: Application) : AndroidViewModel(app) {
     private val _themeId = MutableStateFlow(prefs.getString(KEY_THEME, "tokyo-night") ?: "tokyo-night")
     val themeId: StateFlow<String> = _themeId.asStateFlow()
 
-    private val _debug = MutableStateFlow(prefs.getBoolean(KEY_DEBUG, false))
-    val debug: StateFlow<Boolean> = _debug.asStateFlow()
-
-    private val _debugHint = MutableStateFlow(false)
-    val debugHint: StateFlow<Boolean> = _debugHint.asStateFlow()
-
     private val _toasts = MutableSharedFlow<String>(extraBufferCapacity = 8)
     val toasts: SharedFlow<String> = _toasts.asSharedFlow()
 
@@ -365,12 +359,6 @@ class TickListViewModel(app: Application) : AndroidViewModel(app) {
         prefs.edit().putString(KEY_THEME, id).apply()
     }
 
-    fun setDebug(enabled: Boolean) {
-        _debug.value = enabled
-        _debugHint.value = true
-        prefs.edit().putBoolean(KEY_DEBUG, enabled).apply()
-    }
-
     private fun join(code: String) {
         _joining.value = true
         viewModelScope.launch {
@@ -459,7 +447,7 @@ class TickListViewModel(app: Application) : AndroidViewModel(app) {
                 launch {
                     channel.systemFlow().collect { payload ->
                         _syncError.value = payload.status == "error"
-                        if (_debug.value) Log.d(TAG, "realtime system ${payload.status}: ${payload.message}")
+                        if (BuildConfig.DEBUG) Log.d(TAG, "realtime system ${payload.status}: ${payload.message}")
                     }
                 }
                 launch {
@@ -583,7 +571,6 @@ class TickListViewModel(app: Application) : AndroidViewModel(app) {
         private const val KEY_CURRENT = "currentListId"
         private const val KEY_MODE = "themeMode"
         private const val KEY_THEME = "themeId"
-        private const val KEY_DEBUG = "debug"
     }
 }
 
