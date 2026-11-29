@@ -4,8 +4,7 @@ import kotlinx.serialization.json.Json
 import java.io.File
 
 /**
- * One JSON file per list, same shape the web app keeps in localStorage
- * (`shoppingList_<id>`). Reads are synchronous and local so the overview can
+ * One JSON file per list (`shoppingList_<id>`). Reads are synchronous and local so the overview can
  * paint cached shared lists before the network returns.
  */
 class ListStore(private val directory: File) {
