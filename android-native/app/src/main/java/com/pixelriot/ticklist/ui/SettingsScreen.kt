@@ -42,8 +42,6 @@ fun SettingsScreen(vm: TickListViewModel) {
     val colors = LocalOmarchyColors.current
     val mode by vm.themeMode.collectAsStateWithLifecycle()
     val themeId by vm.themeId.collectAsStateWithLifecycle()
-    val debug by vm.debug.collectAsStateWithLifecycle()
-    val hint by vm.debugHint.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     Column(
@@ -149,42 +147,6 @@ fun SettingsScreen(vm: TickListViewModel) {
                         )
                         SwatchRow(swatches)
                     }
-                }
-            }
-            OmniPanel {
-                SectionLabel("developer")
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Debug Mode", color = colors.foreground, fontFamily = JetBrainsMono, fontSize = 14.sp)
-                        Text(
-                            "Enable debug logging and developer tools",
-                            color = colors.dim,
-                            fontFamily = JetBrainsMono,
-                            fontSize = 12.sp,
-                        )
-                    }
-                    Text(
-                        text = if (debug) "on" else "off",
-                        color = if (debug) colors.onAccent else colors.foreground,
-                        fontFamily = JetBrainsMono,
-                        modifier = Modifier
-                            .border(1.dp, if (debug) colors.accent else colors.border, RoundedCornerShape(2.dp))
-                            .background(if (debug) colors.accent else colors.background)
-                            .clickable { vm.setDebug(!debug) }
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                    )
-                }
-                if (hint) {
-                    Text(
-                        text = "Restart the app to apply debug mode changes",
-                        color = colors.yellow,
-                        fontFamily = JetBrainsMono,
-                        fontSize = 12.sp,
-                        modifier = Modifier
-                            .padding(top = 12.dp)
-                            .border(1.dp, colors.yellow, RoundedCornerShape(2.dp))
-                            .padding(10.dp),
-                    )
                 }
             }
         }
