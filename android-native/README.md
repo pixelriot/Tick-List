@@ -1,6 +1,6 @@
 # Tick List for Android
 
-Native Android port of Tick List. The Android `versionName` is 0.7.10. The SvelteKit and Tauri app in the repository root is unchanged.
+Native Android port of Tick List. The Android `versionName` is 0.8.0. The SvelteKit and Tauri app in the repository root is unchanged.
 
 The UI follows the Omarchy desktop: dark by default, JetBrains Mono, flat panels, 1px borders, and 2dp corners. Tokyo Night is the default palette (the Omarchy default). Catppuccin, Gruvbox, Nord, Everforest, and Kanagawa are selectable in settings, each with a dark and a light variant. Appearance can follow dark, light, or the system setting.
 
@@ -40,6 +40,6 @@ cd android-native
 ./gradlew testDebugUnitTest
 ```
 
-The debug APK is `app/build/outputs/apk/debug/app-debug.apk` (`versionName` 0.7.9). It is signed with the debug keystore and can be sideloaded.
+The debug APK is `app/build/outputs/apk/debug/app-debug.apk` (`versionName` 0.8.0). It is signed with the debug keystore and can be sideloaded.
 
 JetBrains Mono is bundled under `app/src/main/res/font`. Its license is `third_party/jetbrains-mono/OFL.txt`.
